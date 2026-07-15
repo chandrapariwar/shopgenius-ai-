@@ -23,9 +23,9 @@ spring:
     show-sql: false
 
   # ✅ REAL OPENAI CONFIGURATION
-  ai:
+    ai:
     openai:
-      api-key: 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
+      api-key: ${OPENAI_API_KEY:dummy-key-for-demo}
       chat:
         options:
           model: gpt-3.5-turbo
