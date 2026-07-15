@@ -1,0 +1,28 @@
+server:
+  port: 8082 # User service 8082 par chalegi
+
+spring:
+  application:
+    name: user-service
+
+  # PostgreSQL Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shopgenius
+    username: postgres
+    password: pass1234
+    driver-class-name: org.postgresql.Driver
+
+  # JPA (Hibernate) Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# Custom JWT Configuration (Security ke liye zaroori hai)
+app:
+  jwt:
+    secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970 # Yeh ek dummy secret key hai, production mein change karni hai
+    expiration: 86400000 # Token 24 ghante (1 din) tak valid rahega (milliseconds mein)

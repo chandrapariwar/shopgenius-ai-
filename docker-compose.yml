@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # 1. PostgreSQL Database (Primary + Vector DB for AI)
+  postgres:
+    image: pgvector/pgvector:pg16  # pgvector extension ke sath PostgreSQL
+    container_name: shopgenius-postgres
+    environment:
+      POSTGRES_DB: shopgenius
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - shopgenius-network
+
+  # 2. MongoDB (Reviews & Logs ke liye)
+  mongo:
+    image: mongo:7.0
+    container_name: shopgenius-mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - shopgenius-network
+
+  # 3. Redis (Caching ke liye)
+  redis:
+    image: redis:7-alpine
+    container_name: shopgenius-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - shopgenius-network
+
+  # 4. RabbitMQ (Message Broker for AI Tasks)
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: shopgenius-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin123
+    ports:
+      - "5672:5672"    # AMQP port (Java code yahan connect karega)
+      - "15672:15672"  # Management UI port (Browser mein dekhne ke liye)
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - shopgenius-network
+
+# Volumes - Data persist rahega
+volumes:
+  postgres_data:
+  mongo_data:
+  redis_data:
+  rabbitmq_data:
+
+# Network - Saare containers ek dusre se baat kar sakenge
+networks:
+  shopgenius-network:
+    driver: bridge

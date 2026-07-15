@@ -1,0 +1,30 @@
+server:
+  port: 8081 # Product service 8081 par chalegi
+
+spring:
+  application:
+    name: product-service
+
+  # PostgreSQL Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shopgenius
+    username: postgres
+    password: pass1234
+    driver-class-name: org.postgresql.Driver
+
+  # JPA (Hibernate) Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update # Tables automatically create/update hongi
+    show-sql: true # Console par SQL queries dikhai dengi (debugging ke liye)
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+# Actuator endpoints enable karne ke liye
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,31 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: ai-service
+  
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shopgenius
+    username: postgres
+    password: pass1234
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  # ✅ REAL OPENAI CONFIGURATION
+  ai:
+    openai:
+      api-key: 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
+      chat:
+        options:
+          model: gpt-3.5-turbo
